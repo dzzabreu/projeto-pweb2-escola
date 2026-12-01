@@ -23,7 +23,7 @@ export class CursosController {
         res.status(201).json(novo);
     }
 
-    atualizarCurso(req, res) {
+    async atualizarCurso(req, res) {
         const id = Number(req.params.id);
         const curso = cursos.find(c => c.id === id);
         if (!curso) {

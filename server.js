@@ -1,5 +1,5 @@
 import express from "express";
-import cursosRouter from "./src/routes/cursos.routes.js";
+import { cursosRouter } from "./src/routes/cursos.routes.js";
 import { Router } from "express";
 
 const router = Router();

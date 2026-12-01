@@ -31,3 +31,17 @@ export function validarCurso(req, res, next) {
     }
     next();
 }
+
+const CODIGO = /^[A-Z]{2,4}-\d{3}$/; 
+const SEMESTRE = /^\d{4}\.[12]$/; // ex.: POO-101
+// ex.: 2026.1
+export function validarCriacaoTurma(req, res, next) {
+    const { codigo, semestre, vagas, cursoId } = req.body;
+    const erros = [];
+    if (typeof codigo !== "string" || !CODIGO.test(codigo)) erros.push("codigo deve seguir o formato AA-000(ex.: POO - 101)");
+    if (typeof semestre !== "string" || !SEMESTRE.test(semestre)) erros.push("semestre deve seguir o formato AAAA.N(ex.: 2026.1)");
+    if (!Number.isInteger(vagas) || vagas < 1 || vagas > 60) erros.push("vagas deve ser um inteiro entre 1 e 60");
+    if (!Number.isInteger(cursoId) || cursoId < 1) erros.push("cursoId deve ser um inteiro válido");
+    if (erros.length > 0) return res.status(400).json({ erros });
+    next();
+}
